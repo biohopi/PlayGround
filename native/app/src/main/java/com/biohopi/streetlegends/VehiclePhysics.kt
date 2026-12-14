@@ -11,13 +11,7 @@ data class DriveInput(
     val steering: Float = 0f
 )
 
-/**
- * Arcade handling tuned for touch controls:
- * - throttle always moves toward the car's forward direction (+Z at yaw 0)
- * - brake slows the car before engaging reverse
- * - steering is progressive and never snaps at low speed
- * - drag is frame-rate independent
- */
+/** Stable arcade handling for the native touch controls. */
 class VehiclePhysics {
     var x = 0f
         private set
@@ -36,12 +30,10 @@ class VehiclePhysics {
                 speed = (speed + 18f * dt).coerceAtMost(0f)
             input.throttle ->
                 speed = (speed + 12f * dt).coerceAtMost(29f)
-
             input.brake && speed > 0f ->
                 speed = (speed - 24f * dt).coerceAtLeast(0f)
             input.brake ->
                 speed = (speed - 10f * dt).coerceAtLeast(-8f)
-
             else -> speed *= exp(-0.92f * dt)
         }
 
@@ -52,9 +44,13 @@ class VehiclePhysics {
         val reverseSign = if (speed < -0.15f) -1f else 1f
         yaw += input.steering.coerceIn(-1f, 1f) * 1.08f * steeringAuthority * reverseSign * dt
 
-        // The car faces local +Z. At yaw 0, forward is therefore world +Z.
+        // At yaw zero, the car faces and travels along world +Z.
         x += sin(yaw) * speed * dt
         z += cos(yaw) * speed * dt
+    }
+
+    fun stop() {
+        speed = 0f
     }
 
     fun reset() {
