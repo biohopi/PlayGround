@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Street Legends — a mobile 3D driving playground.">
+<title>Street Legends</title>
+</head>
+<body>
+<div id="game-root">
+  <canvas id="game-canvas"></canvas><div id="vignette"></div>
+  <header id="topbar" class="hud hidden"><div class="brand"><i>SL</i><span>STREET<br><b>LEGENDS</b></span></div><div class="mode"><s></s> FREE DRIVE <em>/</em> DOWNTOWN</div><button id="pause" class="pause">Ⅱ</button></header>
+  <section id="speed" class="hud hidden"><small>SPEED</small><div><strong id="speed-value">000</strong><b>KM/H</b></div><footer><span id="gear">D</span><span id="rpm">900 RPM</span></footer><i class="speed-line"><b id="speed-fill"></b></i></section>
+  <section id="map-wrap" class="hud hidden"><canvas id="mini-map" width="120" height="120"></canvas><small>CITY GRID</small></section>
+  <section id="challenge" class="hud hidden"><small>DRIVING CHALLENGE</small><b id="challenge-text">Reach the first checkpoint</b><span id="checkpoint-count">0 / 5 CHECKPOINTS</span></section>
+  <div id="controls" class="hud hidden">
+    <div class="steer"><button id="left">‹</button><button id="right">›</button></div>
+    <div class="utility"><button id="horn">HORN</button><button id="reset">RESET</button></div>
+    <div class="pedals"><button id="brake"><small>BRAKE</small><b>−</b></button><button id="gas"><small>THROTTLE</small><b>+</b></button></div>
+  </div>
+  <section id="start" class="screen">
+    <main><small class="eyebrow">● OPEN CITY DRIVING</small><h1>STREET<br><i>LEGENDS</i></h1><h3>THE CITY IS YOURS.</h3><p>Take the wheel. Explore the streets. Find your line.</p><div class="actions"><button id="drive" class="primary">DRIVE NOW <b>↗</b></button><button id="challenge-start" class="secondary">START A CHALLENGE →</button></div><div class="features">01 <b>FREE ROAM</b>　/　02 <b>CHECKPOINT RUN</b>　/　03 <b>OFFLINE</b></div></main>
+    <footer>STREET LEGENDS <b>PRE-ALPHA</b><span>BUILT FOR MOBILE</span></footer>
+  </section>
+  <section id="pause-screen" class="screen hidden"><article class="card"><small class="eyebrow">SESSION PAUSED</small><h2>TAKE A BREATHER.</h2><p>Your car is waiting right where you left it.</p><button id="resume" class="primary wide">RESUME DRIVE ↗</button><button id="settings-open" class="secondary wide">GRAPHICS SETTINGS</button><button id="exit" class="link">RETURN TO TITLE</button></article></section>
+  <section id="settings-screen" class="screen hidden"><article class="card"><small class="eyebrow">PERFORMANCE</small><h2>GRAPHICS</h2><p>Choose the best balance for your phone.</p><label class="setting"><span><b>QUALITY</b><small>Lower can improve frame rate.</small></span><select id="quality"><option value="low">LOW · SMOOTH</option><option value="medium" selected>MEDIUM</option><option value="high">HIGH</option></select></label><label class="setting"><span><b>CAMERA SHAKE</b><small>Subtle driving feedback.</small></span><input id="shake" type="checkbox" checked></label><button id="settings-back" class="primary wide">DONE ✓</button></article></section>
+  <div id="toast"></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>
