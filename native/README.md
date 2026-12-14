@@ -1,33 +1,37 @@
-# Street Legends — Native Android (Kotlin)
+# Street Legends II — Native Android (Kotlin)
 
-This is a separate native Android implementation of Street Legends. It is not a WebView wrapper and does not load the Three.js browser game.
+A single native Android game that combines free driving and on-foot shooter combat in the same low-poly city. It uses a Kotlin game loop and libGDX/OpenGL ES; it is not a WebView wrapper.
 
-## Native stack
-- Kotlin application and game logic.
-- Android Activity lifecycle through libGDX's Android backend.
-- libGDX 1.14.2 for 3D scene rendering, camera, input and game loop.
-- OpenGL ES rendering on Android.
-- Gradle / Android Gradle Plugin build.
-- Offline-first; no network or paid service is required.
+## Modes and gameplay
+- Free-drive mode with a third-person chase camera and touch controls.
+- Exit the car, fight on foot, then return to the same parked vehicle.
+- Six enemy bots roam, pursue the player and fire when the player is on foot and within range.
+- Procedural low-poly soldier characters with helmets, plate carriers, backpacks and rifles.
+- Five native weapon profiles: M416, AKM, Kar98k, UMP45 and AWM, each with separate damage, rate of fire, magazine size, range and reload time.
+- Player health, bot respawns, kill counter, ammunition and reload.
+- Offline play; no account, server or paid service is required.
 
-## Current native prototype
-- Landscape full-screen Android activity.
-- Procedural low-poly city blocks, roads, trees and a player car.
-- Third-person chase camera.
-- Native game loop and separate vehicle-physics class.
-- Touchscreen steering, throttle, brake and pause controls.
-- ARM64 and ARMv7 APK packaging.
+## Controls
+### Driving
+- Left / Right: steering.
+- Brake: slows the car; holding after stopping reverses.
+- Throttle: moves the car forward.
+- E or the top-right vehicle button: exit the car.
 
-The present vehicle model is an arcade prototype. Bullet 3D rigid-body physics, imported vehicle models, traffic AI, damage and tuning are planned upgrades rather than claimed features of this first native build.
+### On foot
+- Left touch stick: move and turn.
+- Swipe the middle-right area: aim direction.
+- Fire: lower-right button (Space on keyboard).
+- Reload: lower-middle-right button or R.
+- Q or the top weapon button: cycle weapon.
+- E or the top-right vehicle button: enter the car.
+- P or the top-right pause button: pause.
 
 ## Build
-The GitHub Actions workflow builds a debug APK:
-- Workflow: `.github/workflows/street-legends-native-apk.yml`
-- Artifact: `street-legends-native-kotlin-debug-apk`
+The GitHub Actions workflow builds a debug APK for ARM64 and ARMv7:
+- Workflow: .github/workflows/street-legends-native-apk.yml
+- Artifact: street-legends-v2-native-apk
 
-Manual build from a machine with JDK 17 and Android SDK:
-```sh
-gradle -p native :app:assembleDebug
-```
+Manual build: gradle -p native :app:assembleDebug
 
-The project compiles against Android API 35 (Android 15) and supports Android 6.0+ devices at the manifest level. Performance depends on the phone's GPU and memory.
+The project uses compileSdk 36, targetSdk 35, and minSdk 23.
