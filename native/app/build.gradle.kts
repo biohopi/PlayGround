@@ -8,7 +8,7 @@ val natives by configurations.creating
 
 android {
     namespace = "com.biohopi.streetlegends"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.biohopi.streetlegends"
