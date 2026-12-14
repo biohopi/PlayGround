@@ -1,18 +1,31 @@
-# PlayGround
+# Street Legends
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+A mobile-first offline 3D driving prototype built with Three.js and Capacitor.
 
-**Created using [OMGithub.com](https://go.ondev.store/).**
+## First build
+- Procedural city grid with roads, buildings, trees and street lights.
+- Arcade-style third-person car handling.
+- Touchscreen and keyboard controls.
+- Free drive and a five-checkpoint route.
+- Low, medium and high graphics settings.
+- GitHub Actions workflow that builds a debug Android APK.
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/biohopi/PlayGround)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/biohopi/PlayGround)
+## Android 15
+The Android target uses Capacitor 7 / Android API 35 tooling. The workflow uploads a debug APK for direct device testing. It is not a Play Store release build.
 
-- 🎮 [Open the project](https://go.ondev.store/biohopi/PlayGround).
-- ✨ [Remix this project](https://go.ondev.store/biohopi/PlayGround?remix=1).
-- 💻 [Explore the source](https://github.com/biohopi/PlayGround).
-- 🛠️ [Check build runs](https://github.com/biohopi/PlayGround/actions).
-- 🐛 [Report an issue](https://github.com/biohopi/PlayGround/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/biohopi).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-<!-- omgithub:readme:end -->
+## Local development
+```sh
+npm install
+npm run dev
+```
+
+## Android APK
+```sh
+npm install
+npm run build
+npx cap add android
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+
+The first game version is offline and does not need a server or paid services.
