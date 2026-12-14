@@ -82,7 +82,7 @@ class StreetLegendsGame : ApplicationAdapter() {
 
     private fun buildModels() {
         val builder = ModelBuilder()
-        val usage = VertexAttributes.Usage.Position or VertexAttributes.Usage.Normal
+        val usage = (VertexAttributes.Usage.Position or VertexAttributes.Usage.Normal).toLong()
         cubeModel = builder.createBox(
             1f, 1f, 1f,
             Material(ColorAttribute.createDiffuse(Color.WHITE)),
