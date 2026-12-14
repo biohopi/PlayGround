@@ -132,3 +132,5 @@ function updateChallenge(dt){if(!state.challenge||state.checkpoint>=checkpoints.
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.035);last=now;if(state.started&&!state.paused){drive(dt);updateChallenge(dt);cameraFollow(dt);updateHud();state.time+=dt;if(state.shake&&Math.abs(state.speed)>25)camera.position.y+=Math.sin(state.time*22)*.018;}else{car.rotation.y+=dt*.025;cameraFollow(dt);}drawMap();renderer.render(scene,camera);}
 checkpointGroup.visible=false;requestAnimationFrame(frame);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.started&&!state.paused)pause();});
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('/sw.js').catch(() => {}); }
