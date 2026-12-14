@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="104" fill="#101820"/>
+<path d="M92 326h328l-34-91c-8-22-28-36-52-36H178c-23 0-44 14-52 36l-34 91Z" fill="#c8f169"/>
+<path d="M132 290h248l-18-48c-4-10-14-17-25-17H175c-11 0-21 7-25 17l-18 48Z" fill="#263f4a"/>
+<circle cx="160" cy="344" r="38" fill="#101820" stroke="#e9f1e6" stroke-width="13"/>
+<circle cx="352" cy="344" r="38" fill="#101820" stroke="#e9f1e6" stroke-width="13"/>
+<text x="256" y="137" font-family="Arial,sans-serif" font-size="64" font-weight="900" text-anchor="middle" fill="#f2f5f1">SL</text>
+</svg>
