@@ -29,3 +29,6 @@ cd android && ./gradlew assembleDebug
 ```
 
 The first game version is offline and does not need a server or paid services.
+
+## Browser install
+Open the Render site in Chrome on Android, use the browser menu, and choose Install app or Add to Home screen. After the first full load, same-origin assets are cached for offline relaunch.
